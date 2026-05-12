@@ -64,15 +64,15 @@ RUN mkdir -p /home/app/.cache && \
     chown -R app:app /app /home/app
 USER app
 
-EXPOSE 8000
+EXPOSE 7860
 
 # Readiness probe. The evaluator should hit /health and wait until
 # status=="ok" before sending /chat requests.
 HEALTHCHECK --interval=10s --timeout=5s --start-period=60s --retries=3 \
-    CMD curl -fsS http://localhost:8000/health | grep -q '"status":"ok"' || exit 1
+    CMD curl -fsS http://localhost:7860/health | grep -q '"status":"ok"' || exit 1
 
 # Single worker is deliberate: the embedding model is the largest in-memory
 # resource (~80MB), and replicating it across workers wastes RAM with no
 # benefit at our request rate. For higher throughput we'd add a process
 # manager that shares the model across workers, but that's premature.
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "7860", "--workers", "1"]
