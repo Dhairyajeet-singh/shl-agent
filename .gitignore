@@ -1,0 +1,32 @@
+# Secrets — never commit
+.env
+.env.local
+*.key
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large raw data we don't need in git (kept on disk locally)
+# We DO commit the normalized catalog.json since it's the agent's data.
+data/catalog_raw.json
+.dockerignore

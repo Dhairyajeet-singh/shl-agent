@@ -1,0 +1,28 @@
+# Local development convenience.
+#
+# Usage:
+#   cp .env.example .env       # then fill in OPENAI_API_KEY
+#   docker compose up --build
+#
+# The service hot-reads .env, so changing OPENAI_API_KEY just requires
+# `docker compose restart`. To run with the mock LLM instead, set
+# USE_MOCK_LLM=true in .env.
+
+services:
+  shl-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: shl-agent:latest
+    container_name: shl-agent
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
